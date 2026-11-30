@@ -13,11 +13,11 @@ export const siteConfig = {
   downloads: {
     // Windows: ตัวติดตั้ง .exe
     windows: {
-      url: "https://github.com/Mosquito5142/optcgsim-thai/releases/download/optcg_sim_thai_v3.00/OPTCGSim-Thai-Installer.exe",
-      mirror: "https://github.com/Mosquito5142/optcgsim-thai/releases/tag/optcg_sim_thai_v3.00", // ลิงก์สำรอง (ไม่บังคับ) จะโผล่หลังกดดาวน์โหลด
+      url: "https://github.com/Mosquito5142/optcgsim-thai/releases/download/optcg_sim_thai_v3.01/OPTCGSim-Thai-Installer.exe",
+      mirror: "https://github.com/Mosquito5142/optcgsim-thai/releases/tag/optcg_sim_thai_v3.01", // ลิงก์สำรอง (ไม่บังคับ) จะโผล่หลังกดดาวน์โหลด
     },
     // Android: APK แปลไทยสำเร็จรูป (มีรูปการ์ด Bandai อยู่ในไฟล์ ระวังเรื่องลิขสิทธิ์ถ้าแจกสาธารณะ)
-    androidReady: { url: "https://drive.google.com/file/d/1wnc-Fq2koSxv0TGLoNHRxGzMunTEvQFT/view?usp=sharing", mirror: "" },
+    androidReady: { url: "https://drive.google.com/file/d/1G5D_a9HeUsZcR8V4noFCGKH06j-WksOv/view?usp=sharing", mirror: "" },
     // Android: เครื่องมือแปลง APK ของผู้เล่นเอง (ยังไม่เสร็จ ตั้ง enabled: true เมื่อพร้อม)
     androidConverter: { enabled: false, url: "", mirror: "" },
     // iOS: ไฟล์ .ipa (ต้องเซ็นด้วย Sideloadly/AltStore)

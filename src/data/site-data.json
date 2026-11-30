@@ -1,7 +1,7 @@
 {
-  "version": "1.45a",
+  "version": "1.45b",
   "cards": 2723,
-  "uiLines": 1452,
+  "uiLines": 1446,
   "compare": [
     {
       "w": 420,
@@ -19,17 +19,17 @@
   "files": {
     "windows": {
       "name": "OPTCGSim-Thai-Installer.exe",
-      "bytes": 19641216,
+      "bytes": 19642510,
       "size": "19 MB",
-      "sha256": "a19dcc3a4dbc72a5a293e10ba9b929c0f51372d3f02512c223cf73c43ce3ad5a",
-      "date": "9 พ.ย. 2569"
+      "sha256": "f5e28c1d41b9bee5d774b4f216fd678511f204c77c9d5d8727937857773a0a33",
+      "date": "19 พ.ย. 2569"
     },
     "androidReady": {
-      "name": "1.44a_Android_TH.apk",
-      "bytes": 951807887,
-      "size": "908 MB",
-      "sha256": "0a81113f5e33bad0623b6b000110a48b908abc14f27d3d1298d97d4611a5669d",
-      "date": "20 ต.ค. 2569"
+      "name": "1.45b_Android_TH.apk",
+      "bytes": 965642801,
+      "size": "921 MB",
+      "sha256": "cb7ba99bddc67960d231ab6fb29e71f4dcd97f69f51b88d947b90cac977eae00",
+      "date": "30 พ.ย. 2569"
     },
     "ios": {
       "name": "1.44a_iOS_TH_unsigned.ipa",

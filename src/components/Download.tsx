@@ -272,7 +272,7 @@ function fileVersion(name?: string) {
 
 function MobileVersionNote({ file }: { file: FileKey }) {
   const v = fileVersion(siteData.files[file]?.name);
-  if (v === siteData.version) return null;
+  if (v >= siteData.version) return null; // a file newer than the Windows installer is not outdated
   return (
     <Warn>
       ไฟล์นี้ทำจากเกมเวอร์ชัน {v} (เกมล่าสุดคือ {siteData.version}) ถ้าเกมบังคับอัปเดตก่อนเล่นออนไลน์ ให้รอไฟล์รุ่นใหม่
