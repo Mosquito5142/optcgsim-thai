@@ -1,7 +1,7 @@
 import raw from "@/data/site-data.json";
 
-export type Platform = "windows" | "android" | "ios";
-export const PLATFORM_LABELS: Record<Platform, string> = { windows: "Windows", android: "Android", ios: "iOS" };
+export type Platform = "windows" | "android";
+export const PLATFORM_LABELS: Record<Platform, string> = { windows: "Windows", android: "Android" };
 
 export type FileInfo = { name: string; bytes: number; size: string; sha256: string; date: string };
 export type SiteData = {
@@ -9,7 +9,7 @@ export type SiteData = {
   cards: number;
   uiLines: number;
   compare: { w: number; h: number }[];
-  files: Partial<Record<"windows" | "androidReady" | "ios", FileInfo>>;
+  files: Partial<Record<"windows" | "androidReady", FileInfo>>;
 };
 
 export const siteData = raw as SiteData;
@@ -20,9 +20,8 @@ export const asset = (path: string) => (path.startsWith("/") ? BASE + path : pat
 
 export function detectPlatform(): Platform {
   const q = new URLSearchParams(window.location.search).get("p");
-  if (q === "windows" || q === "android" || q === "ios") return q;
+  if (q === "windows" || q === "android") return q;
   const ua = navigator.userAgent.toLowerCase();
   if (ua.includes("android")) return "android";
-  if (/iphone|ipad|ipod/.test(ua)) return "ios";
   return "windows";
 }

@@ -17,9 +17,9 @@ const CARDS = siteData.cards.toLocaleString("en-US");
 const UI_LINES = siteData.uiLines.toLocaleString("en-US");
 
 export const metadata: Metadata = {
-  title: "ม็อดการ์ดภาษาไทย OPTCGSim — ดาวน์โหลดสำหรับ Windows, Android, iOS",
+  title: "ม็อดการ์ดภาษาไทย OPTCGSim — ดาวน์โหลดสำหรับ Windows, Android",
   description:
-    `ม็อดแฟนเมดแปลสกิลการ์ด OPTCGSim ${CARDS} ใบ และข้อความในเกม ${UI_LINES} บรรทัดเป็นภาษาไทย ติดตั้งง่ายบน Windows, Android และ iOS กลับเป็นภาษาอังกฤษได้ทุกเมื่อ`,
+    `ม็อดแฟนเมดแปลสกิลการ์ด OPTCGSim ${CARDS} ใบ และข้อความในเกม ${UI_LINES} บรรทัดเป็นภาษาไทย ติดตั้งง่ายบน Windows และ Android กลับเป็นภาษาอังกฤษได้ทุกเมื่อ`,
   openGraph: { title: "ม็อดการ์ดภาษาไทย OPTCGSim", description: `เล่น OPTCGSim ด้วยการ์ดและเมนูภาษาไทย แปลสกิลการ์ด ${CARDS} ใบ`, type: "website", locale: "th_TH" },
 };
 

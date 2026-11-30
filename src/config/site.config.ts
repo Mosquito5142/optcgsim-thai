@@ -20,8 +20,6 @@ export const siteConfig = {
     androidReady: { url: "https://drive.google.com/file/d/1G5D_a9HeUsZcR8V4noFCGKH06j-WksOv/view?usp=sharing", mirror: "" },
     // Android: เครื่องมือแปลง APK ของผู้เล่นเอง (ยังไม่เสร็จ ตั้ง enabled: true เมื่อพร้อม)
     androidConverter: { enabled: false, url: "", mirror: "" },
-    // iOS: ไฟล์ .ipa (ต้องเซ็นด้วย Sideloadly/AltStore)
-    ios: { url: "https://drive.google.com/file/d/1WAZvw008lD9ausclL45opGUyF7W5LASU/view?usp=sharing", mirror: "" },
   },
 
   youtube: {

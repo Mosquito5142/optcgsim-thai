@@ -69,13 +69,6 @@ export const PhoneIcon = ({ size = 18 }: P) => (
     <path d="M10 18h4" />
   </Svg>
 );
-export const IphoneIcon = ({ size = 18 }: P) => (
-  <Svg size={size}>
-    <rect x="6" y="2" width="12" height="20" rx="3" />
-    <path d="M10 5h4" />
-    <circle cx="12" cy="18" r="1" />
-  </Svg>
-);
 export const ChatIcon = ({ size = 24 }: P) => (
   <Svg size={size}>
     <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />

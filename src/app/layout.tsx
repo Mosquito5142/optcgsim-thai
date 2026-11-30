@@ -16,7 +16,7 @@ const hand = Mali({ subsets: ["thai", "latin"], weight: ["400", "600"], variable
 export const metadata: Metadata = {
   title: "ม็อดการ์ดภาษาไทย One Piece TCG — OPTCGSim และ OPlayTCG",
   description:
-    "ม็อดแฟนเมดแปลสกิลการ์ดวันพีซเป็นภาษาไทย: เกม OPTCGSim (Windows, Android, iOS) และสคริปต์เสริมสำหรับเว็บ OPlayTCG กลับเป็นภาษาอังกฤษได้ทุกเมื่อ",
+    "ม็อดแฟนเมดแปลสกิลการ์ดวันพีซเป็นภาษาไทย: เกม OPTCGSim (Windows, Android) และสคริปต์เสริมสำหรับเว็บ OPlayTCG กลับเป็นภาษาอังกฤษได้ทุกเมื่อ",
   openGraph: {
     title: "ม็อดการ์ดภาษาไทย One Piece TCG",
     description: "เลือกว่าคุณเล่นแบบไหน: เกม OPTCGSim หรือเว็บ OPlayTCG แล้วอ่านสกิลการ์ดเป็นภาษาไทย",

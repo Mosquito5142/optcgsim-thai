@@ -24,8 +24,8 @@ const CHOICES = [
     icon: <DesktopIcon />,
     name: "OPTCGSim",
     tag: "เกมที่โหลดลงเครื่อง",
-    text: `แปลสกิลการ์ด ${siteData.cards.toLocaleString("en-US")} ใบ และข้อความในเกม ${siteData.uiLines.toLocaleString("en-US")} บรรทัดเป็นภาษาไทย ติดตั้งด้วยตัวติดตั้งหรือไฟล์ APK / IPA`,
-    chips: ["Windows", "Android", "iOS"],
+    text: `แปลสกิลการ์ด ${siteData.cards.toLocaleString("en-US")} ใบ และข้อความในเกม ${siteData.uiLines.toLocaleString("en-US")} บรรทัดเป็นภาษาไทย ติดตั้งด้วยตัวติดตั้งหรือไฟล์ APK`,
+    chips: ["Windows", "Android"],
     cta: "ไปหน้า OPTCGSim",
   },
   {

@@ -3,15 +3,15 @@
 import { AnimatePresence, motion, useMotionValueEvent, useScroll, useSpring } from "motion/react";
 import { useRef, useState } from "react";
 import { Chest, XMark } from "./Art";
-import { CheckIcon, ClockIcon, CopyIcon, DesktopIcon, IphoneIcon, PhoneIcon, WarnIcon } from "./Icons";
+import { CheckIcon, ClockIcon, CopyIcon, DesktopIcon, PhoneIcon, WarnIcon } from "./Icons";
 import { usePlatform } from "./PlatformContext";
 import { Heading, Reveal } from "./Reveal";
 import { siteConfig } from "@/config/site.config";
 import { PLATFORM_LABELS, siteData, type Platform } from "@/lib/site";
 
 type Step = { title: string; time: string; text: React.ReactNode };
-type DlKey = "windows" | "androidReady" | "androidConverter" | "ios";
-type FileKey = "windows" | "androidReady" | "ios";
+type DlKey = "windows" | "androidReady" | "androidConverter";
+type FileKey = "windows" | "androidReady";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 
@@ -265,7 +265,7 @@ function WindowsPanel() {
   );
 }
 
-/** Game version an APK/IPA was built from, taken from its file name ("1.44a_Android_TH.apk" -> "1.44a"). */
+/** Game version an APK was built from, taken from its file name ("1.44a_Android_TH.apk" -> "1.44a"). */
 function fileVersion(name?: string) {
   return name?.match(/^\d+\.\d+[a-z]?/)?.[0] ?? siteData.version;
 }
@@ -320,33 +320,11 @@ function AndroidPanel() {
   );
 }
 
-function IosPanel() {
-  const size = siteData.files.ios?.size ?? "~771 MB";
-  return (
-    <>
-      <FileInfo file="ios" />
-      <MobileVersionNote file="ios" />
-      <DownloadButton id="ios" label="ดาวน์โหลดไฟล์ .ipa" />
-      <Steps
-        title="ขั้นตอนติดตั้ง (ต้องใช้คอมพิวเตอร์)"
-        steps={[
-          { title: "ติดตั้ง Sideloadly หรือ AltStore", time: "~5 นาที", text: <>ติดตั้งโปรแกรมใดโปรแกรมหนึ่งบนคอมพิวเตอร์ของคุณ (Windows หรือ Mac)</> },
-          { title: "ดาวน์โหลดไฟล์ .ipa", time: "~5–15 นาที", text: <>ไฟล์ยังไม่ได้เซ็น ขนาดประมาณ {size}</> },
-          { title: "เชื่อมต่อ iPhone แล้วเซ็นไฟล์", time: "~5 นาที", text: <>เชื่อมต่อเครื่องกับคอมพิวเตอร์ แล้วใช้ Sideloadly/AltStore เซ็นและติดตั้งด้วย Apple ID ของคุณ</> },
-          { title: "เชื่อถือโปรไฟล์นักพัฒนา", time: "~1 นาที", text: <>เข้า Settings &gt; General &gt; VPN &amp; Device Management แล้วกด Trust ให้โปรไฟล์</> },
-        ]}
-      />
-      <Warn>บัญชี Apple ID ฟรีใช้งานแอปที่เซ็นเองได้ 7 วันเท่านั้น เมื่อครบกำหนดต้องเซ็นไฟล์ใหม่อีกครั้งด้วย Sideloadly หรือ AltStore</Warn>
-    </>
-  );
-}
-
 /* ---------------- section ---------------- */
 
 const TABS: { id: Platform; icon: React.ReactNode }[] = [
   { id: "windows", icon: <DesktopIcon /> },
   { id: "android", icon: <PhoneIcon /> },
-  { id: "ios", icon: <IphoneIcon /> },
 ];
 
 export default function Download() {
@@ -418,7 +396,6 @@ export default function Download() {
             >
               {platform === "windows" && <WindowsPanel />}
               {platform === "android" && <AndroidPanel />}
-              {platform === "ios" && <IosPanel />}
             </motion.div>
           </AnimatePresence>
         </div>
