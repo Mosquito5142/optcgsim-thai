@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Naruto Card Game Simulator ภาษาไทย
 // @namespace    https://narutocardgamesimulator.com/
-// @version      0.1.261207.1505
+// @version      0.1.261207.1510
 // @description  แปลสกิล ซัพพอร์ต และเผ่าการ์ดภาษาไทยสำหรับ Naruto Card Game Simulator (โดย $ong$oul)
 // @author       $ong$oul
 // @match        https://narutocardgamesimulator.com/*

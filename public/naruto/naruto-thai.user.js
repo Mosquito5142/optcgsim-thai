@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Naruto Card Game Simulator ภาษาไทย
 // @namespace    https://narutocardgamesimulator.com/
-// @version      0.1.261207.1505
+// @version      0.1.261207.1510
 // @description  แปลสกิล ซัพพอร์ต และเผ่าการ์ดภาษาไทยสำหรับ Naruto Card Game Simulator (โดย $ong$oul)
 // @author       $ong$oul
 // @match        https://narutocardgamesimulator.com/*
@@ -166,6 +166,105 @@
       }
       html:not(.nth-on) .nth-box {
         display: none !important;
+      }
+
+      /* Card image overlay (OPlayTCG-style Thai text box drawn on large card images >= 180px) */
+      .nth-ov {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 480px;
+        height: 671px;
+        transform-origin: 0 0;
+        pointer-events: none;
+        z-index: 2147483635;
+        overflow: hidden;
+        font-family: "Leelawadee UI", "Noto Sans Thai", "Sarabun", system-ui, sans-serif;
+      }
+      html:not(.nth-on) .nth-ov {
+        display: none !important;
+      }
+      .nth-ov-box {
+        position: absolute;
+        left: 18px;
+        right: 26px;
+        bottom: 90px;
+        padding: 9px 11px 13px;
+        border-radius: 7px;
+        background: rgba(250, 245, 233, 0.96);
+        border: 2px solid #2a1f16;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.45);
+        color: #1a1410;
+        line-height: 1.38;
+        box-sizing: border-box;
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+      }
+      .nth-ov-box.is-support {
+        background: rgba(22, 19, 24, 0.96);
+        border-color: #e87a24;
+        color: #f5f2ed;
+        padding: 8px 11px 12px;
+      }
+      .nth-ov-box.is-bar {
+        left: 14px;
+        right: 92px;
+        bottom: 10px;
+        padding: 3px 8px;
+        border-radius: 4px;
+        background: rgba(26, 26, 28, 0.95);
+        border: 1px solid rgba(255, 255, 255, 0.25);
+        color: #f5f2ed;
+      }
+      .nth-ov-line {
+        margin: 0 0 5px 0;
+        word-break: keep-all;
+      }
+      .nth-ov-line:last-of-type { margin-bottom: 0; }
+      .nth-ov-tag {
+        display: inline-block;
+        padding: 1px 6px;
+        margin-right: 5px;
+        border-radius: 3px;
+        font-size: 0.82em;
+        font-weight: 700;
+        vertical-align: 1px;
+      }
+      .nth-ov-tag.is-trigger { background: #c23b2b; color: #fff; }
+      .nth-ov-tag.is-once { background: #6b46c1; color: #fff; }
+      .nth-ov-tag.is-recovery { background: #d4921c; color: #16120e; }
+      .nth-ov-tag.is-req { background: #226688; color: #fff; }
+      .nth-ov-tag.is-kw { background: #267a4d; color: #fff; }
+      .nth-ov-sup-head {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        margin-bottom: 4px;
+        font-size: 0.85em;
+        font-weight: 700;
+        color: #ffb85c;
+      }
+      .nth-ov-sup-cost {
+        background: #e87a24;
+        color: #16110c;
+        padding: 0 7px;
+        border-radius: 999px;
+        font-weight: 800;
+      }
+      .nth-ov-sup-name {
+        color: #fff;
+        font-weight: 700;
+        font-size: 1.04em;
+      }
+      .nth-ov-credit {
+        position: absolute;
+        right: 7px;
+        bottom: 2px;
+        font-size: 10px;
+        font-weight: 700;
+        opacity: 0.45;
       }
 
       /* Floating hover popup */
@@ -362,6 +461,137 @@
     }
   }
 
+  // --- Card Image Overlay (draw Thai text box directly over large card images >= 180px) ---
+  const OV_W = 480;
+  const OV_H = 671;
+  const OV_MIN_W = 180;
+  const ovMap = new Map(); // img -> { el, cardId }
+
+  function hasTranslatableEffect(card) {
+    return (card.sk && card.sk.length > 0) || !!card.sp;
+  }
+
+  function buildOverlayElement(card) {
+    const root = el("div", "nth-ov");
+    root.dataset.nthCard = card.id;
+
+    const isBar = card.ty === "การ์ดจักระ" || card.ty === "การ์ดอัญเชิญ";
+    const isSup = !!card.sp && (!card.sk || card.sk.length === 0);
+    const box = el("div", "nth-ov-box" + (isBar ? " is-bar" : isSup ? " is-support" : ""));
+
+    // Choose vertical bounds (in 480x671 reference coordinates) to cover English text cleanly
+    let topPx;
+    if (isBar) {
+      topPx = 632; // bottom bar for Chakra / Summon cards
+    } else if (isSup) {
+      topPx = 478; // 71.2% .. 86.6%
+    } else if ((card.sk || []).length >= 2) {
+      topPx = 420; // 62.6% .. 86.6% (Leaders, EX Characters with multiple skills)
+    } else {
+      topPx = 472; // 70.3% .. 86.6% (Single-skill Characters)
+    }
+    box.style.top = topPx + "px";
+
+    if (isBar) {
+      const p = el("p", "nth-ov-line");
+      p.textContent = (card.sk && card.sk[0] && card.sk[0].t) || "";
+      box.appendChild(p);
+    } else if (isSup) {
+      const sp = card.sp;
+      const head = el("div", "nth-ov-sup-head");
+      head.appendChild(el("span", "", "ซัพพอร์ต"));
+      if (sp.c !== null && sp.c !== undefined) {
+        head.appendChild(el("span", "nth-ov-sup-cost", "จักระ " + sp.c));
+      }
+      if (sp.n) head.appendChild(el("span", "nth-ov-sup-name", sp.n));
+      box.appendChild(head);
+
+      const p = el("p", "nth-ov-line");
+      if (sp.tm) {
+        p.appendChild(el("span", "nth-ov-tag is-" + tagKind(sp.tm[0]), sp.tm[1]));
+      }
+      p.appendChild(document.createTextNode(sp.t || ""));
+      box.appendChild(p);
+    } else {
+      for (const s of card.sk || []) {
+        const p = el("p", "nth-ov-line");
+        for (const pair of s.l || []) {
+          p.appendChild(el("span", "nth-ov-tag is-" + tagKind(pair[0]), pair[1]));
+        }
+        p.appendChild(document.createTextNode(s.t || ""));
+        box.appendChild(p);
+      }
+    }
+
+    if (!isBar && DATA.credit) {
+      box.appendChild(el("span", "nth-ov-credit", DATA.credit));
+    }
+
+    root.appendChild(box);
+    return { root, box, maxFont: isBar ? 13 : isSup ? 16.5 : 16, minFont: isBar ? 10 : 11 };
+  }
+
+  function fitOverlayFont(box, maxFont, minFont) {
+    if (!box || !box.scrollHeight || !box.clientHeight) {
+      box.style.fontSize = maxFont + "px";
+      return;
+    }
+    for (let sz = maxFont; sz >= minFont; sz -= 0.5) {
+      box.style.fontSize = sz + "px";
+      if (box.scrollHeight <= box.clientHeight + 1) break;
+    }
+  }
+
+  function clearAllOverlays() {
+    for (const entry of ovMap.values()) {
+      if (entry.root.parentNode) entry.root.remove();
+    }
+    ovMap.clear();
+  }
+
+  function syncCardOverlays() {
+    if (!prefs.on) {
+      if (ovMap.size) clearAllOverlays();
+      return;
+    }
+    const imgs = document.querySelectorAll("img");
+    const seen = new Set();
+    const vw = window.innerWidth;
+    const vh = window.innerHeight;
+
+    for (const img of imgs) {
+      const card = findCardFromElement(img);
+      if (!card || !hasTranslatableEffect(card)) continue;
+      if (!img.getBoundingClientRect) continue;
+      const r = img.getBoundingClientRect();
+      if (r.width < OV_MIN_W || r.height < OV_MIN_W) continue;
+      if (r.bottom <= 0 || r.top >= vh || r.right <= 0 || r.left >= vw) continue;
+
+      seen.add(img);
+      let entry = ovMap.get(img);
+      if (!entry || entry.cardId !== card.id) {
+        if (entry && entry.root.parentNode) entry.root.remove();
+        const built = buildOverlayElement(card);
+        document.body.appendChild(built.root);
+        fitOverlayFont(built.box, built.maxFont, built.minFont);
+        entry = { root: built.root, box: built.box, cardId: card.id };
+        ovMap.set(img, entry);
+      }
+
+      const sx = r.width / OV_W;
+      const sy = r.height / OV_H;
+      entry.root.style.transform = `translate3d(${r.left.toFixed(1)}px, ${r.top.toFixed(1)}px, 0) scale(${sx.toFixed(4)}, ${sy.toFixed(4)})`;
+      entry.root.style.display = "block";
+    }
+
+    for (const [img, entry] of ovMap.entries()) {
+      if (!seen.has(img)) {
+        if (entry.root.parentNode) entry.root.remove();
+        ovMap.delete(img);
+      }
+    }
+  }
+
   // Hover popup for collection / deck-builder (or anywhere when Alt+P forced on)
   let tipEl = null;
   let lastTipCardId = null;
@@ -490,7 +720,8 @@
         prefs.on = !prefs.on;
         savePrefs();
         updateFab();
-        if (!prefs.on) hideTip();
+        if (!prefs.on) { hideTip(); clearAllOverlays(); }
+        else { syncCardOverlays(); }
         toast(prefs.on ? "แปลไทย: เปิด (Alt+T)" : "แปลไทย: ปิด (Alt+T)");
       });
       document.body.appendChild(fab);
@@ -507,20 +738,30 @@
       scheduled = false;
       syncInspector();
       syncCollectionDetail();
+      syncCardOverlays();
     });
+  }
+
+  function overlayLoop() {
+    if (!document.hidden && prefs.on) {
+      syncCardOverlays();
+    }
+    requestAnimationFrame(overlayLoop);
   }
 
   function init() {
     injectStyles();
     updateFab();
     scheduleSync();
+    requestAnimationFrame(overlayLoop);
 
     const obs = new MutationObserver(scheduleSync);
     obs.observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ["src"] });
 
     document.addEventListener("mousemove", onPointerMove, { passive: true });
     document.addEventListener("mouseleave", hideTip, { passive: true });
-    window.addEventListener("scroll", hideTip, { passive: true });
+    window.addEventListener("scroll", () => { hideTip(); syncCardOverlays(); }, { passive: true });
+    window.addEventListener("resize", syncCardOverlays, { passive: true });
 
     document.addEventListener("keydown", (e) => {
       if (!e.altKey || e.ctrlKey || e.metaKey) return;
@@ -530,7 +771,8 @@
         prefs.on = !prefs.on;
         savePrefs();
         updateFab();
-        if (!prefs.on) hideTip();
+        if (!prefs.on) { hideTip(); clearAllOverlays(); }
+        else { syncCardOverlays(); }
         toast(prefs.on ? "แปลไทย: เปิด" : "แปลไทย: ปิด");
       } else if (k === "p") {
         e.preventDefault();
