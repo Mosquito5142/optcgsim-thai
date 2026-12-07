@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Naruto Card Game Simulator ภาษาไทย
 // @namespace    https://narutocardgamesimulator.com/
-// @version      0.1.261207.1510
+// @version      0.1.261207.1520
 // @description  แปลสกิล ซัพพอร์ต และเผ่าการ์ดภาษาไทยสำหรับ Naruto Card Game Simulator (โดย $ong$oul)
 // @author       $ong$oul
 // @match        https://narutocardgamesimulator.com/*
@@ -267,6 +267,21 @@
         opacity: 0.45;
       }
 
+      /* Magnifier clip container (tracks .card-magnifier 3x zoom lens) */
+      .nth-mag-clip {
+        position: fixed;
+        pointer-events: none;
+        overflow: hidden;
+        z-index: 2147483636;
+      }
+      html:not(.nth-on) .nth-mag-clip {
+        display: none !important;
+      }
+      .nth-mag-clip > .nth-ov {
+        position: absolute;
+        z-index: 1;
+      }
+
       /* Floating hover popup */
       #nth-tip {
         position: fixed;
@@ -484,11 +499,11 @@
     if (isBar) {
       topPx = 632; // bottom bar for Chakra / Summon cards
     } else if (isSup) {
-      topPx = 478; // 71.2% .. 86.6%
+      topPx = 474; // 70.6% .. 86.6% (Support bar + CHAKRA cost)
     } else if ((card.sk || []).length >= 2) {
       topPx = 420; // 62.6% .. 86.6% (Leaders, EX Characters with multiple skills)
     } else {
-      topPx = 472; // 70.3% .. 86.6% (Single-skill Characters)
+      topPx = 430; // 64.1% .. 86.6% (Single-skill Characters like Minato/Itachi/Ino/Jugo)
     }
     box.style.top = topPx + "px";
 
@@ -542,16 +557,74 @@
     }
   }
 
+  let magEntry = null; // { clip, root, cardId }
+
+  function clearMagnifierOverlay() {
+    if (magEntry && magEntry.clip.parentNode) magEntry.clip.remove();
+    magEntry = null;
+  }
+
+  function syncMagnifierOverlay() {
+    if (!prefs.on) {
+      clearMagnifierOverlay();
+      return;
+    }
+    const mag = document.querySelector(".card-magnifier");
+    if (!mag || !mag.getBoundingClientRect) {
+      clearMagnifierOverlay();
+      return;
+    }
+    const bgImg = (mag.style && mag.style.backgroundImage) || "";
+    const stem = extractStemFromSrc(bgImg);
+    const card = stem && DATA.byStem[stem] ? DATA.cards[DATA.byStem[stem]] : null;
+    if (!card || !hasTranslatableEffect(card)) {
+      clearMagnifierOverlay();
+      return;
+    }
+    const szMatch = ((mag.style && mag.style.backgroundSize) || "").match(/(-?[\d.]+)px\s+(-?[\d.]+)px/);
+    const posMatch = ((mag.style && mag.style.backgroundPosition) || "").match(/(-?[\d.]+)px\s+(-?[\d.]+)px/);
+    if (!szMatch || !posMatch) {
+      clearMagnifierOverlay();
+      return;
+    }
+    const bw = parseFloat(szMatch[1]);
+    const bh = parseFloat(szMatch[2]);
+    const px = parseFloat(posMatch[1]);
+    const py = parseFloat(posMatch[2]);
+    const mr = mag.getBoundingClientRect();
+    if (mr.width < 40 || mr.height < 40 || bw < 100 || bh < 100) {
+      clearMagnifierOverlay();
+      return;
+    }
+
+    if (!magEntry || magEntry.cardId !== card.id) {
+      clearMagnifierOverlay();
+      const clip = el("div", "nth-mag-clip");
+      const built = buildOverlayElement(card);
+      clip.appendChild(built.root);
+      document.body.appendChild(clip);
+      fitOverlayFont(built.box, built.maxFont, built.minFont);
+      magEntry = { clip, root: built.root, cardId: card.id };
+    }
+
+    magEntry.clip.style.left = mr.left.toFixed(1) + "px";
+    magEntry.clip.style.top = mr.top.toFixed(1) + "px";
+    magEntry.clip.style.width = mr.width.toFixed(1) + "px";
+    magEntry.clip.style.height = mr.height.toFixed(1) + "px";
+    magEntry.root.style.transform = `translate3d(${px.toFixed(1)}px, ${py.toFixed(1)}px, 0) scale(${(bw / OV_W).toFixed(4)}, ${(bh / OV_H).toFixed(4)})`;
+  }
+
   function clearAllOverlays() {
     for (const entry of ovMap.values()) {
       if (entry.root.parentNode) entry.root.remove();
     }
     ovMap.clear();
+    clearMagnifierOverlay();
   }
 
   function syncCardOverlays() {
     if (!prefs.on) {
-      if (ovMap.size) clearAllOverlays();
+      if (ovMap.size || magEntry) clearAllOverlays();
       return;
     }
     const imgs = document.querySelectorAll("img");
@@ -590,6 +663,8 @@
         ovMap.delete(img);
       }
     }
+
+    syncMagnifierOverlay();
   }
 
   // Hover popup for collection / deck-builder (or anywhere when Alt+P forced on)
