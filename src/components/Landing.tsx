@@ -6,6 +6,7 @@ import { useRef } from "react";
 import { Waves, WaxSeal } from "./Art";
 import { DesktopIcon } from "./Icons";
 import { siteData } from "@/lib/site";
+import { siteConfig } from "@/config/site.config";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 
@@ -14,6 +15,15 @@ function GlobeIcon() {
     <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
       <circle cx="12" cy="12" r="9" />
       <path d="M3 12h18M12 3c3 3.2 3 14.8 0 18M12 3c-3 3.2-3 14.8 0 18" />
+    </svg>
+  );
+}
+
+function ShurikenIcon() {
+  return (
+    <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d="M12 2l2.6 6.8L22 12l-7.4 3.2L12 22l-2.6-6.8L2 12l7.4-3.2L12 2z" />
+      <circle cx="12" cy="12" r="2.2" />
     </svg>
   );
 }
@@ -32,10 +42,19 @@ const CHOICES = [
     href: "/oplaytcg/",
     icon: <GlobeIcon />,
     name: "OPlayTCG",
-    tag: "เว็บเล่นออนไลน์ (oplaytcg.com)",
+    tag: "เว็บเล่นวันพีซออนไลน์ (oplaytcg.com)",
     text: "อ่านสกิลเป็นภาษาไทยบนการ์ดใบใหญ่ ด้วยสคริปต์เสริมในเบราว์เซอร์ ไม่ต้องโหลดเกมเพิ่ม ติดตั้งครั้งเดียว",
     chips: ["คอมพิวเตอร์", "มือถือ (ทดลอง)"],
     cta: "ไปหน้า OPlayTCG",
+  },
+  {
+    href: "/naruto/",
+    icon: <ShurikenIcon />,
+    name: "Naruto TCG",
+    tag: "เว็บเล่นนารูโตะออนไลน์ (narutocardgamesimulator.com)",
+    text: `แปลสกิล ซัพพอร์ต และเผ่าการ์ดภาษาไทยครบทั้ง ${siteConfig.naruto.cards} ใบ ในแผงรายละเอียดตอนเล่นเกมและป๊อปอัปตอนจัดเด็ค`,
+    chips: ["คอมพิวเตอร์", "มือถือ (ทดลอง)"],
+    cta: "ไปหน้า Naruto TCG",
   },
 ];
 
@@ -56,9 +75,9 @@ export default function Landing() {
         <motion.div className="landing-head" initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.75, ease: EASE }}>
           <span className="badge">ม็อดแฟนเมด • ไม่เกี่ยวข้องกับ Bandai</span>
           <h1>
-            การ์ดวันพีซภาษา<span>ไทย</span> เลือกว่าคุณเล่นแบบไหน
+            ม็อดการ์ดเกมภาษา<span>ไทย</span> เลือกเกมที่คุณเล่น
           </h1>
-          <p className="lead">มีให้สองทาง: เกม OPTCGSim ที่ติดตั้งลงเครื่อง และเว็บ OPlayTCG ที่เล่นในเบราว์เซอร์ แต่ละทางมีวิธีติดตั้งและคลิปสอนของตัวเอง</p>
+          <p className="lead">มีให้เลือกทั้งเกมวันพีซ (OPTCGSim / OPlayTCG) และเกมนารูโตะ (Naruto Card Game Simulator) แต่ละหน้ามีวิธีติดตั้งและคำแนะนำครบถ้วน</p>
         </motion.div>
 
         <div className="choices">
@@ -88,7 +107,7 @@ export default function Landing() {
             </motion.div>
           ))}
         </div>
-        <p className="faint landing-hint">ไม่แน่ใจ? ถ้าเล่นเกมที่โหลดลงเครื่อง (OPTCGSim) เลือกซ้าย ถ้าเล่นผ่านเว็บ oplaytcg.com เลือกขวา</p>
+        <p className="faint landing-hint">ไม่แน่ใจ? เล่นวันพีซแบบโหลดลงเครื่องเลือก OPTCGSim · เล่นวันพีซผ่านเว็บเลือก OPlayTCG · เล่นนารูโตะผ่านเว็บเลือก Naruto TCG</p>
       </div>
 
       <div className="waves-wrap" aria-hidden="true">

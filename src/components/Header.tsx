@@ -5,7 +5,7 @@ import Link from "next/link";
 import { useState } from "react";
 import { CompassRose } from "./Art";
 
-type Page = "home" | "optcgsim" | "oplaytcg";
+type Page = "home" | "optcgsim" | "oplaytcg" | "naruto";
 
 const LINKS: Record<Page, { href: string; label: string }[]> = {
   home: [{ href: "#video-section", label: "วิดีโอสอน" }],
@@ -14,6 +14,10 @@ const LINKS: Record<Page, { href: string; label: string }[]> = {
     { href: "#faq-section", label: "คำถาม" },
   ],
   oplaytcg: [
+    { href: "#install", label: "ติดตั้ง" },
+    { href: "#faq-section", label: "คำถาม" },
+  ],
+  naruto: [
     { href: "#install", label: "ติดตั้ง" },
     { href: "#faq-section", label: "คำถาม" },
   ],
@@ -35,7 +39,7 @@ export default function Header({ page }: { page: Page }) {
           </div>
           <div className="brand-text">
             <b>ม็อดการ์ดภาษาไทย</b>
-            <span>One Piece TCG • ไม่เป็นทางการ</span>
+            <span>One Piece &amp; Naruto TCG • ไม่เป็นทางการ</span>
           </div>
         </Link>
         <nav aria-label="เมนูหลัก">
@@ -45,6 +49,9 @@ export default function Header({ page }: { page: Page }) {
             </Link>
             <Link href="/oplaytcg/" className={page === "oplaytcg" ? "on" : undefined} aria-current={page === "oplaytcg" ? "page" : undefined}>
               OPlayTCG
+            </Link>
+            <Link href="/naruto/" className={page === "naruto" ? "on" : undefined} aria-current={page === "naruto" ? "page" : undefined}>
+              Naruto
             </Link>
           </div>
           {LINKS[page].map((l) => (

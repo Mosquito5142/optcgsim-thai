@@ -39,6 +39,12 @@ export const siteConfig = {
     turbo: "https://raw.githubusercontent.com/Mosquito5142/optcgsim-thai/main/public/oplay/oplaytcg-turbo.user.js",
   },
 
+  naruto: {
+    // สคริปต์ Tampermonkey สำหรับเว็บ narutocardgamesimulator.com (สร้างด้วย python naruto/build_userscript.py --site <โฟลเดอร์นี้>)
+    cards: 41,
+    userscript: "https://raw.githubusercontent.com/Mosquito5142/optcgsim-thai/main/public/naruto/naruto-thai.user.js",
+  },
+
   support: {
     kofi: "", // เช่น "https://ko-fi.com/ชื่อคุณ"
     contact: "", // เช่น "https://discord.gg/xxxx" หรือ "mailto:you@example.com"
