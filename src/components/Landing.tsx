@@ -28,6 +28,15 @@ function ShurikenIcon() {
   );
 }
 
+function VanguardIcon() {
+  return (
+    <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <rect x="6" y="3" width="12" height="18" rx="2" />
+      <path d="M12 7l3 5-3 5-3-5 3-5z" />
+    </svg>
+  );
+}
+
 const CHOICES = [
   {
     href: "/optcgsim/",
@@ -56,6 +65,15 @@ const CHOICES = [
     chips: ["คอมพิวเตอร์", "มือถือ (ทดลอง)"],
     cta: "ไปหน้า Naruto TCG",
   },
+  {
+    href: "/vda/",
+    icon: <VanguardIcon />,
+    name: "Vanguard TCG",
+    tag: "เว็บจัดเด็ค/โต๊ะเล่นแวนการ์ด (vanguarddeedee-atlas.com)",
+    text: `เวอร์ชันแรก: แปลเอฟเฟกต์การ์ดเป็นไทยพร้อมกรอบไทยทับรูปการ์ด ตอนนี้รองรับ ${siteConfig.vda.cards} ใบ (เริ่มจากเด็คผู้แปล) และจะเพิ่มเรื่อย ๆ`,
+    chips: ["คอมพิวเตอร์", "ทดลอง"],
+    cta: "ไปหน้า Vanguard TCG",
+  },
 ];
 
 /** Home page: pick the product. Same night-sea hero as the product pages, with two big "map" cards. */
@@ -77,7 +95,7 @@ export default function Landing() {
           <h1>
             ม็อดการ์ดเกมภาษา<span>ไทย</span> เลือกเกมที่คุณเล่น
           </h1>
-          <p className="lead">มีให้เลือกทั้งเกมวันพีซ (OPTCGSim / OPlayTCG) และเกมนารูโตะ (Naruto Card Game Simulator) แต่ละหน้ามีวิธีติดตั้งและคำแนะนำครบถ้วน</p>
+          <p className="lead">มีให้เลือกทั้งเกมวันพีซ (OPTCGSim / OPlayTCG) เกมนารูโตะ (Naruto Card Game Simulator) และแวนการ์ด (VanguardDeeDeeAtlas) แต่ละหน้ามีวิธีติดตั้งและคำแนะนำครบถ้วน</p>
         </motion.div>
 
         <div className="choices">
@@ -107,7 +125,7 @@ export default function Landing() {
             </motion.div>
           ))}
         </div>
-        <p className="faint landing-hint">ไม่แน่ใจ? เล่นวันพีซแบบโหลดลงเครื่องเลือก OPTCGSim · เล่นวันพีซผ่านเว็บเลือก OPlayTCG · เล่นนารูโตะผ่านเว็บเลือก Naruto TCG</p>
+        <p className="faint landing-hint">ไม่แน่ใจ? เล่นวันพีซแบบโหลดลงเครื่องเลือก OPTCGSim · เล่นวันพีซผ่านเว็บเลือก OPlayTCG · เล่นนารูโตะผ่านเว็บเลือก Naruto TCG · เล่นแวนการ์ดผ่านเว็บเลือก Vanguard TCG</p>
       </div>
 
       <div className="waves-wrap" aria-hidden="true">

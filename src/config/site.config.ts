@@ -45,6 +45,12 @@ export const siteConfig = {
     userscript: "https://raw.githubusercontent.com/Mosquito5142/optcgsim-thai/main/public/naruto/naruto-thai.user.js",
   },
 
+  vda: {
+    // สคริปต์ Tampermonkey สำหรับเว็บ vanguarddeedee-atlas.com (เวอร์ชันแรก แปลแล้ว 20 ใบ) ไฟล์อยู่ใน public/vda/ และต้อง push ขึ้น main ก่อนลิงก์ raw ถึงจะใช้ได้
+    cards: 20,
+    userscript: "https://raw.githubusercontent.com/Mosquito5142/optcgsim-thai/main/public/vda/vda-thai.user.js",
+  },
+
   support: {
     kofi: "", // เช่น "https://ko-fi.com/ชื่อคุณ"
     contact: "", // เช่น "https://discord.gg/xxxx" หรือ "mailto:you@example.com"
